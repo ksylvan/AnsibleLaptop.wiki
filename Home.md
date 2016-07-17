@@ -42,7 +42,7 @@ In your `~/.ansible_laptop/local.yml`, do something like this:
         # bashrc modifications
         - name: Bash aliases
           lineinfile: dest=/home/kayvan/.bashrc line='{{ item | trim }}'
-          become: no
+          become: false
           with_items:
             - alias ansibleLaptop='pushd ~/AnsibleLaptop; make; popd'
             - alias sshMyHost='ssh -p 6789 myuser@internalhost'
