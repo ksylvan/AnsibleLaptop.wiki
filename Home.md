@@ -47,13 +47,20 @@ In your `~/.ansible_laptop/local.yml`, do something like this:
       tasks:
         # bashrc modifications
         - name: Bash aliases
-          lineinfile: dest=/home/kayvan/.bashrc line='{{ item | trim }}'
+          blockinfile:
+            dest: /home/kayvan/.bashrc
+            content: |
+              alias ansibleLaptop='pushd ~/AnsibleLaptop; make; popd'
+              alias sshMyHost='ssh -p 6789 myuser@internalhost'
           become: false
-          with_items:
-            - alias ansibleLaptop='pushd ~/AnsibleLaptop; make; popd'
-            - alias sshMyHost='ssh -p 6789 myuser@internalhost'
 
-Running `make` will then append the aliases to your `.bashrc`.
+Running `make` will then append the aliases to your `.bashrc`, resulting in a
+block like this:
+
+    # BEGIN ANSIBLE MANAGED BLOCK
+    alias ansibleLaptop='pushd ~/AnsibleLaptop; make; popd'
+    alias sshMyHost='ssh -p 6789 myuser@internalhost'
+    # END ANSIBLE MANAGED BLOCK
 
 ## Google Authenticator and two-factor authentication for SSH
 
@@ -68,9 +75,9 @@ This recipe is based on http://www.cyberciti.biz/open-source/howto-protect-linux
             - sshfs
             - screen
             - google-authenticator
-        #  urls:
-        #    - http://download.cdn.viber.com/desktop/Linux/viber.rpm
-        #    - https://github.com/atom/atom/releases/download/v1.8.0/atom.x86_64.rpm
+          urls:
+           - http://download.cdn.viber.com/desktop/Linux/viber.rpm
+           - https://github.com/atom/atom/releases/download/v1.8.0/atom.x86_64.rpm
 
 - In your `~/.ansible_laptop/local.yml`, put this snippet:
 
