@@ -6,29 +6,35 @@ Here you can find some common tasks, recipes and best practices.
 
 ## Backing up your configuration
 
-If you have been rigorous about *always* using this process to make modifications to your setup,
-you can simply backup the `~/.ansible_laptop/` directory to save your configuration.
+If you have been rigorous about *always* using this process to make
+modifications to your setup, you can simply backup the `~/.ansible_laptop/`
+directory to save your configuration.
 
-Combine that with an offsite backup process for `/home`, and you can easily restore your developer
-laptop.
+Combine that with an offsite backup process for `/home`, and you can easily
+restore your developer laptop.
 
 ## Adding third party RPMs by URL
 
-The `my_packages` variable in `~/.ansible_laptop/setup.yml` has the following structure:
+The `my_packages` variable in `~/.ansible_laptop/setup.yml` has the following
+structure:
 
     # Add packages to the list below
     my_packages:
       names:
         - sshfs
         - screen
-    #  urls:
-    #    - http://download.cdn.viber.com/desktop/Linux/viber.rpm
-    #    - https://github.com/atom/atom/releases/download/v1.8.0/atom.x86_64.rpm
+      urls:
+        - http://download.cdn.viber.com/desktop/Linux/viber.rpm
+        - https://github.com/atom/atom/releases/download/v1.8.0/atom.x86_64.rpm
 
-You can add other URLs to the list, then run `make` and once the installation completes, I recommend
-you comment out the `urls` part of the hash. If you do not comment out the `urls` portion, every
-time you run `ansible-playbook`, Ansible has to download the file and attempt to install it. This will
-slow down your playbook runs and is unnecessary in most cases.
+You can add other URLs to the list, then run `make`.
+
+Each URL in the list will download a package (stored in the `./cache` directory)
+and install it.
+
+To purge this cache, you can run `make clean` (which deletes the `./cache`).
+It's also safe to simply remove a file for a package if you want Ansible to
+re-download it from the remote URL.
 
 ## Adding aliases to ~/.bashrc
 
@@ -53,7 +59,8 @@ Running `make` will then append the aliases to your `.bashrc`.
 
 This recipe is based on http://www.cyberciti.biz/open-source/howto-protect-linux-ssh-login-with-google-authenticator/
 
-- In your `~/.ansible_laptop/setup.yml`, add `google-authenticator` to your `my_packages.names` like this:
+- In your `~/.ansible_laptop/setup.yml`, add `google-authenticator` to your
+`my_packages.names` like this:
 
         # Add packages to the list below
         my_packages:
@@ -86,4 +93,5 @@ This recipe is based on http://www.cyberciti.biz/open-source/howto-protect-linux
 
 - Run `make` to apply these changes and restart `sshd`
 
-- Run `google-authenticator` as the user(s) for whom you want to use two-factor-auth.
+- Run `google-authenticator` as the user(s) for whom you want to use
+two-factor-auth.
