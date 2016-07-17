@@ -92,7 +92,7 @@ This recipe is based on http://www.cyberciti.biz/open-source/howto-protect-linux
         - name: pam.d fix for google-authenticator
           lineinfile:
             dest: /etc/pam.d/sshd
-            line: 'auth optional pam_google_authenticator.so'
+            line: 'auth required pam_google_authenticator.so'
           register: sshd_tfa_pam
         - name: restart SSHD
           service: name=sshd state=restarted
